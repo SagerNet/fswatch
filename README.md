@@ -4,7 +4,7 @@
 ![Lint](https://github.com/sagernet/fswatch/actions/workflows/lint.yml/badge.svg)
 [![Go Reference](https://pkg.go.dev/badge/github.com/sagernet/fswatch.svg)](https://pkg.go.dev/github.com/sagernet/fswatch)
 
-fswatch is a simple [fsnotify] wrapper to watch file updates correctly.
+fswatch is a simple file watcher to watch file updates correctly, based on kqueue on Apple platforms and BSD, and [fsnotify] on others.
 
 [fsnotify]: https://github.com/fsnotify/fsnotify
 
@@ -40,6 +40,10 @@ func main() {
 		log.Fatal(err)
 	}
 	defer watcher.Close()
+	err = watcher.Start()
+	if err != nil {
+		log.Fatal(err)
+	}
 	// Block main goroutine forever.
 	<-make(chan struct{})
 }
